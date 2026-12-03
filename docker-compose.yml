@@ -31,5 +31,16 @@ services:
       retries: 5
       start_period: 20s
 
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      SPRING_MONGODB_URI: "mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/${MONGO_INITDB_DATABASE}?authSource=admin"
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+
 volumes:
   mongodb_data: {}
