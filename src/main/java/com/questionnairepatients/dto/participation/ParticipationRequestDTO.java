@@ -35,7 +35,9 @@ public class ParticipationRequestDTO {
 
     @NotNull(message = "Les réponses sont obligatoires")
     @Valid
-    @Schema(description = "Réponses soumises par le patient")
+    @Schema(description = "Réponses soumises par le patient",
+            example = "[{\"questionCode\": \"Q1\", \"value\": 4}, {\"questionCode\": \"Q2\", \"value\": \"Oui\"}, "
+                    + "{\"questionCode\": \"Q3\", \"value\": \"Séjour bien organisé.\"}]")
     private List<@NotNull AnswerRequestDTO> answers;
 
 }

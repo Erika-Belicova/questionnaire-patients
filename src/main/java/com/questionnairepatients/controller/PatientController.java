@@ -44,8 +44,10 @@ public class PatientController {
     @Operation(summary = "Créer un patient", description = "Crée un patient rattaché à un établissement de santé.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Patient créé"),
-            @ApiResponse(responseCode = "400", description = "Données du patient invalides"),
-            @ApiResponse(responseCode = "404", description = "Établissement introuvable")
+            @ApiResponse(responseCode = "400", description = "Données du patient invalides",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Établissement introuvable",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class)))
     })
     public ResponseEntity<@NonNull PatientResponseDTO> createPatient(
             @Valid @RequestBody PatientRequestDTO requestDTO) {
@@ -58,10 +60,8 @@ public class PatientController {
     @Operation(summary = "Lister les patients", description = "Renvoie les patients, filtrables par établissement, service et nom.")
     @ApiResponse(responseCode = "200", description = "Liste des patients")
     public ResponseEntity<@NonNull Page<@NonNull PatientResponseDTO>> getPatients(
-            @Parameter(
-                    description = "Identifiant de l'établissement",
-                    schema = @Schema(type = "string", example = "650000000000000000000001")
-            )
+            @Parameter(description = "Identifiant de l'établissement",
+                    schema = @Schema(type = "string", example = "650000000000000000000001"))
             @RequestParam(required = false) String establishmentId,
             @Parameter(description = "Service hospitalier (correspondance exacte)", example = "Cardiologie")
             @RequestParam(required = false) String service,
@@ -83,7 +83,10 @@ public class PatientController {
             @ApiResponse(responseCode = "404", description = "Patient introuvable",
                     content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class)))
     })
-    public ResponseEntity<@NonNull PatientResponseDTO> getPatientById(@PathVariable String id) {
+    public ResponseEntity<@NonNull PatientResponseDTO> getPatientById(
+            @Parameter(description = "Identifiant du patient",
+                    schema = @Schema(type = "string", example = "670000000000000000000001"))
+            @PathVariable String id) {
         return ResponseEntity.ok(patientService.getPatientById(id));
     }
 
@@ -92,10 +95,14 @@ public class PatientController {
     @Operation(summary = "Modifier un patient", description = "Remplace les informations d'un patient existant.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Patient modifié"),
-            @ApiResponse(responseCode = "400", description = "Données du patient invalides"),
-            @ApiResponse(responseCode = "404", description = "Patient ou établissement introuvable")
+            @ApiResponse(responseCode = "400", description = "Données du patient invalides",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Patient ou établissement introuvable",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class)))
     })
     public ResponseEntity<@NonNull PatientResponseDTO> updatePatient(
+            @Parameter(description = "Identifiant du patient",
+                    schema = @Schema(type = "string", example = "670000000000000000000001"))
             @PathVariable String id,
             @Valid @RequestBody PatientUpdateRequestDTO requestDTO) {
         return ResponseEntity.ok(patientService.updatePatient(id, requestDTO));
@@ -106,10 +113,16 @@ public class PatientController {
     @Operation(summary = "Supprimer un patient", description = "Supprime un patient qui n'a aucune participation.")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Patient supprimé"),
-            @ApiResponse(responseCode = "404", description = "Patient introuvable"),
-            @ApiResponse(responseCode = "409", description = "Le patient a des participations enregistrées")
+            @ApiResponse(responseCode = "404", description = "Patient introuvable",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "409", description = "Le patient a des participations enregistrées",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class)))
     })
-    public ResponseEntity<@NonNull Void> deletePatient(@PathVariable String id) {
+    public ResponseEntity<@NonNull Void> deletePatient(
+            @Parameter(description = "Identifiant du patient ; dans le seed, 670000000000000000000005 (Moreau) "
+                    + "n'a aucune participation, 670000000000000000000001 (Martin) en a",
+                    schema = @Schema(type = "string", example = "670000000000000000000005"))
+            @PathVariable String id) {
         patientService.deletePatient(id);
         return ResponseEntity.noContent().build();
     }

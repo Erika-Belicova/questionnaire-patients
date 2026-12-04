@@ -155,6 +155,19 @@ class PatientServiceTest {
         assertThat(result.getContent()).containsExactly(patientResponse);
     }
 
+    @Test
+    void getPatientsShouldReturnEmptyPageWhenEstablishmentIdIsInvalid() {
+        // arrange
+        Pageable pageable = PageRequest.of(0, 10);
+
+        // act
+        Page<@NonNull PatientResponseDTO> result = patientService.getPatients("abc", null, null, pageable);
+
+        // assert : page vide, sans requête en base
+        assertThat(result.getContent()).isEmpty();
+        verifyNoInteractions(patientRepository);
+    }
+
     // modification
 
     @Test

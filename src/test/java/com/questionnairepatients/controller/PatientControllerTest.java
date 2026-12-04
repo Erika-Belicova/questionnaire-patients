@@ -188,6 +188,19 @@ class PatientControllerTest {
                 .andExpect(jsonPath("$.totalPages").value(2));
     }
 
+    // un identifiant d'établissement mal formé renvoie une page vide, et non une erreur
+    @Test
+    void getPatientsShouldReturnEmptyPageWhenEstablishmentIdIsInvalid() throws Exception {
+        // arrange
+        createPatient("Camille", "Martin", "Cardiologie", toulouse);
+
+        // act & assert
+        mockMvc.perform(get(PATIENTS_URL).param("establishmentId", "abc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content", hasSize(0)))
+                .andExpect(jsonPath("$.totalElements").value(0));
+    }
+
     // consultation
 
     // un patient existant est renvoyé

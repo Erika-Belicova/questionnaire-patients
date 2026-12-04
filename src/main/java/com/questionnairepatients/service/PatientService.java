@@ -10,10 +10,12 @@ import com.questionnairepatients.model.entity.Patient;
 import com.questionnairepatients.repository.EstablishmentRepository;
 import com.questionnairepatients.repository.ParticipationRepository;
 import com.questionnairepatients.repository.PatientRepository;
+import org.bson.types.ObjectId;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.Objects;
 
@@ -64,6 +66,11 @@ public class PatientService {
             String service,
             String name,
             Pageable pageable) {
+        // un identifiant d'établissement mal formé ne peut correspondre à aucun patient
+        if (StringUtils.hasText(establishmentId) && !ObjectId.isValid(establishmentId)) {
+            return Page.empty(pageable);
+        }
+
         return patientRepository.search(establishmentId, service, name, pageable)
                 .map(patientMapper::toResponseDTO);
     }

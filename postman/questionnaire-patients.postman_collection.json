@@ -1,0 +1,482 @@
+{
+  "info": {
+    "_postman_id": "0e4b4cc6-5880-4df1-9936-ba9ccc86a1ba",
+    "name": "API Questionnaire patients",
+    "description": "API REST de gestion des patients, des questionnaires et des participations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33625968"
+  },
+  "item": [
+    {
+      "name": "Questionnaires",
+      "item": [
+        {
+          "name": "Consulter un questionnaire",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/questionnaires/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "questionnaires",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{questionnaireId}}",
+                  "description": "Identifiant du questionnaire"
+                }
+              ]
+            },
+            "description": "Renvoie un questionnaire avec ses questions et les règles de réponse de chacune."
+          },
+          "response": []
+        }
+      ],
+      "description": "Consultation des questionnaires"
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Créer un patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"establishmentId\": \"{{establishmentId}}\",\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"service\": \"Cardiologie\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            },
+            "description": "Crée un patient rattaché à un établissement de santé."
+          },
+          "response": []
+        },
+        {
+          "name": "Lister les patients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients"
+              ],
+              "query": [
+                {
+                  "key": "establishmentId",
+                  "value": "650000000000000000000001",
+                  "description": "Identifiant de l'établissement",
+                  "disabled": true
+                },
+                {
+                  "key": "service",
+                  "value": "Cardiologie",
+                  "description": "Service hospitalier (correspondance exacte)",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "mar",
+                  "description": "Recherche partielle sur le nom ou le prénom, insensible à la casse",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Zero-based page index (0..N)",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "The size of the page to be returned",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "lastName,ASC",
+                  "description": "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "firstName,ASC",
+                  "description": "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Renvoie les patients, filtrables par établissement, service et nom."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter un patient",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{patientId}}",
+                  "description": "Identifiant du patient"
+                }
+              ]
+            },
+            "description": "Renvoie un patient à partir de son identifiant."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier un patient",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"establishmentId\": \"{{establishmentId}}\",\n  \"firstName\": \"Camille\",\n  \"lastName\": \"Martin\",\n  \"service\": \"Cardiologie\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{patientId}}",
+                  "description": "Identifiant du patient"
+                }
+              ]
+            },
+            "description": "Remplace les informations d'un patient existant."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer un patient",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{patientWithoutParticipationId}}",
+                  "description": "Identifiant du patient ; dans le seed, 670000000000000000000005 (Moreau) n'a aucune participation, 670000000000000000000001 (Martin) en a"
+                }
+              ]
+            },
+            "description": "Supprime un patient qui n'a aucune participation."
+          },
+          "response": []
+        }
+      ],
+      "description": "Gestion des patients"
+    },
+    {
+      "name": "Participations",
+      "item": [
+        {
+          "name": "Créer une participation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"participationId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"{{patientId}}\",\n  \"questionnaireId\": \"{{questionnaireId}}\",\n  \"answers\": [\n    {\n      \"questionCode\": \"Q1\",\n      \"value\": 4\n    },\n    {\n      \"questionCode\": \"Q2\",\n      \"value\": \"Oui\"\n    },\n    {\n      \"questionCode\": \"Q3\",\n      \"value\": \"Séjour bien organisé.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/participations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "participations"
+              ]
+            },
+            "description": "Enregistre les réponses d'un patient au questionnaire."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter une participation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/participations/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "participations",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{participationId}}",
+                  "description": "Identifiant de la participation, renvoyé à sa création ou par la consultation des réponses d'un patient"
+                }
+              ]
+            },
+            "description": "Renvoie une participation à partir de son identifiant."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier une participation",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"questionCode\": \"Q1\",\n      \"value\": 4\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/participations/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "participations",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{participationId}}",
+                  "description": "Identifiant de la participation"
+                }
+              ]
+            },
+            "description": "Modifie une ou plusieurs réponses. Les réponses non envoyées sont conservées. Une valeur null supprime une réponse facultative."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une participation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/participations/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "participations",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{participationId}}",
+                  "description": "Identifiant de la participation"
+                }
+              ]
+            },
+            "description": "Supprime une participation existante."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter les réponses d'un patient",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/:id/reponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                ":id",
+                "reponses"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{patientId}}",
+                  "description": "Identifiant du patient"
+                }
+              ]
+            },
+            "description": "Renvoie toutes les participations d'un patient, des plus récentes aux plus anciennes."
+          },
+          "response": []
+        }
+      ],
+      "description": "Gestion des participations et exploitation des réponses"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "questionnaireId",
+      "value": "660000000000000000000001"
+    },
+    {
+      "key": "patientId",
+      "value": "670000000000000000000001"
+    },
+    {
+      "key": "patientWithoutParticipationId",
+      "value": "670000000000000000000005"
+    },
+    {
+      "key": "establishmentId",
+      "value": "650000000000000000000001"
+    },
+    {
+      "key": "participationId",
+      "value": ""
+    }
+  ]
+}

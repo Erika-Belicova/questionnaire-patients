@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.questionnairepatients</groupId>
 	<artifactId>questionnaire-patients</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>questionnaire-patients</name>
 	<description>API de gestion des patients et de leurs réponses au questionnaire de sortie d'hospitalisation.</description>
 	<properties>
@@ -125,6 +125,14 @@
 					</execution>
 				</executions>
 			</plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <!-- documentation au niveau des classes : pas d'avertissement pour les méthodes sans Javadoc -->
+                    <doclint>all,-missing</doclint>
+                </configuration>
+            </plugin>
 		</plugins>
 	</build>
 
