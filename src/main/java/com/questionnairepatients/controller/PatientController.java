@@ -1,15 +1,20 @@
 package com.questionnairepatients.controller;
 
+import com.questionnairepatients.dto.common.ApiErrorResponseDTO;
 import com.questionnairepatients.dto.patient.PatientRequestDTO;
 import com.questionnairepatients.dto.patient.PatientResponseDTO;
 import com.questionnairepatients.dto.patient.PatientUpdateRequestDTO;
 import com.questionnairepatients.service.PatientService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -53,10 +58,16 @@ public class PatientController {
     @Operation(summary = "Lister les patients", description = "Renvoie les patients, filtrables par établissement, service et nom.")
     @ApiResponse(responseCode = "200", description = "Liste des patients")
     public ResponseEntity<@NonNull Page<@NonNull PatientResponseDTO>> getPatients(
+            @Parameter(
+                    description = "Identifiant de l'établissement",
+                    schema = @Schema(type = "string", example = "650000000000000000000001")
+            )
             @RequestParam(required = false) String establishmentId,
+            @Parameter(description = "Service hospitalier (correspondance exacte)", example = "Cardiologie")
             @RequestParam(required = false) String service,
+            @Parameter(description = "Recherche partielle sur le nom ou le prénom, insensible à la casse", example = "mar")
             @RequestParam(required = false) String name,
-            @PageableDefault(size = 20, sort = {"lastName", "firstName"}) Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20, sort = {"lastName", "firstName"}) Pageable pageable) {
 
         Page<@NonNull PatientResponseDTO> response =
                 patientService.getPatients(establishmentId, service, name, pageable);
@@ -69,7 +80,8 @@ public class PatientController {
     @Operation(summary = "Consulter un patient", description = "Renvoie un patient à partir de son identifiant.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Patient trouvé"),
-            @ApiResponse(responseCode = "404", description = "Patient introuvable")
+            @ApiResponse(responseCode = "404", description = "Patient introuvable",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class)))
     })
     public ResponseEntity<@NonNull PatientResponseDTO> getPatientById(@PathVariable String id) {
         return ResponseEntity.ok(patientService.getPatientById(id));
