@@ -1,11 +1,15 @@
 package com.questionnairepatients.controller;
 
+import com.questionnairepatients.dto.common.ApiErrorResponseDTO;
 import com.questionnairepatients.dto.questionnaire.QuestionnaireResponseDTO;
 import com.questionnairepatients.service.QuestionnaireService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -35,9 +39,12 @@ public class QuestionnaireController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Questionnaire trouvé"),
-            @ApiResponse(responseCode = "404", description = "Questionnaire introuvable")
+            @ApiResponse(responseCode = "404", description = "Questionnaire introuvable",
+                    content = @Content(schema = @Schema(implementation = ApiErrorResponseDTO.class)))
     })
     public ResponseEntity<@NonNull QuestionnaireResponseDTO> getQuestionnaireById(
+            @Parameter(description = "Identifiant du questionnaire",
+                    schema = @Schema(type = "string", example = "660000000000000000000001"))
             @PathVariable String id) {
         return ResponseEntity.ok(questionnaireService.getQuestionnaireById(id));
     }

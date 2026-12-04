@@ -12,6 +12,7 @@ import java.util.Map;
  */
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@Schema(description = "Réponse d'erreur de l'API")
 public class ApiErrorResponseDTO {
 
     @Schema(description = "Code de statut HTTP", example = "400")
